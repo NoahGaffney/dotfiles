@@ -1,0 +1,124 @@
+/***** Sakura glass theme (rofi-wayland) *****/
+
+configuration {
+  show-icons: true;
+  font: "JetBrainsMono Nerd Font 12";
+}
+
+* {
+  bg:        rgba(10,12,18,0.78);
+  panel:     rgba(18,20,28,0.80);
+
+  tile:      rgba(18,20,28,0.45);
+  tile2:     rgba(18,20,28,0.32);
+
+  border:    rgba(244,166,193,0.70);
+  accent:    rgba(125,207,255,0.85);
+
+  text:      rgba(235,240,255,0.95);
+  subtext:   rgba(235,240,255,0.62);
+
+  radius:  16px;
+  pad:     18px;
+  gap:     14px;
+}
+
+window {
+  location: center;
+  anchor: center;
+  width: 56%;
+  border: 2px;
+  border-radius: @radius;
+  border-color: @border;
+  background-color: @bg;
+}
+
+mainbox {
+  padding: @pad;
+  spacing: @gap;
+  background-color: transparent;
+}
+
+/* IMPORTANT: kill default textbox backgrounds */
+textbox, text-box, textbox-prompt-colon {
+  background-color: transparent;
+  text-color: @text;
+}
+
+inputbar {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background-color: @panel;
+  children: [ prompt, entry ];
+}
+
+prompt {
+  padding: 0px 12px 0px 0px;
+  background-color: transparent;
+  text-color: @subtext;
+}
+
+entry {
+  background-color: transparent;
+  text-color: @text;
+  placeholder: "type to filter…";
+  placeholder-color: @subtext;
+}
+
+listview {
+  lines: 9;
+  columns: 1;
+  fixed-height: false;
+  spacing: 12px;
+  background-color: transparent;
+}
+
+element {
+  padding: 14px 16px;
+  border-radius: 16px;
+  spacing: 14px;
+  background-color: transparent;
+  text-color: @text;
+  children: [ element-icon, element-text ];
+}
+
+/* Force every state so nothing falls back */
+element normal.normal,
+element normal.active,
+element normal.urgent,
+element alternate.normal,
+element alternate.active,
+element alternate.urgent {
+  background-color: @tile;
+  text-color: @text;
+}
+
+element alternate.normal,
+element alternate.active,
+element alternate.urgent {
+  background-color: @tile2;
+}
+
+element selected.normal,
+element selected.active,
+element selected.urgent {
+  background-color: rgba(125,207,255,0.22);
+  border: 1px;
+  border-color: rgba(125,207,255,0.35);
+  text-color: @text;
+}
+
+/* Text + icon widgets MUST be transparent (this fixes the white boxes) */
+element-text {
+  background-color: transparent;
+  padding: 3px 8px;
+  text-color: inherit;
+  vertical-align: 0.5;
+}
+
+element-icon {
+  background-color: rgba(255,255,255,0.06);
+  size: 52px;
+  padding: 10px;
+  border-radius: 16px;
+}

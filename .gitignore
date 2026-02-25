@@ -1,0 +1,40 @@
+# secrets / keys
+**/.ssh/
+**/*.pem
+**/*.key
+**/*.p12
+**/*id_rsa*
+**/*id_ed25519*
+**/.env
+**/*token*
+**/*secret*
+
+# big/stateful app dirs (don’t mirror)
+.config/mozilla/
+.config/chromium/
+.config/google-chrome/
+.config/BraveSoftware/
+.config/discord/
+.config/obsidian/
+.config/spotify/
+.config/dconf/
+
+# history / local state
+home/.zsh_history
+home/.bash_history
+home/.lesshst
+home/.viminfo
+
+# caches/logs
+**/.cache/
+**/Cache/
+**/cache/
+**/*-wal
+**/*-shm
+**/*.log
+.config/environment.d/99-secrets.conf
+
+# Waybar backups
+.config/waybar/config.bak*
+.config/waybar/style.css.bak*
+.config/waybar/*.bak*

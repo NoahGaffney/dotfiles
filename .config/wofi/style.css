@@ -1,0 +1,64 @@
+/* Sakura Shop wofi theme */
+
+window {
+  margin: 0px;
+  border: 2px solid #f4a6c1;          /* sakura pink */
+  border-radius: 14px;
+  background-color: rgba(10, 12, 16, 0.88);
+  font-family: "OpenDyslexic Nerd Font", "OpenDyslexicAlt Nerd Font", "OpenDyslexicM Nerd Font", sans-serif;
+  font-size: 14px;
+}
+
+#outer-box {
+  padding: 14px;
+}
+
+#input {
+  margin: 0 0 12px 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(125, 207, 255, 0.55); /* light blue */
+  border-radius: 12px;
+  background-color: rgba(20, 24, 32, 0.75);
+  color: #e6e6e6;
+}
+
+#scroll {
+  margin: 0px;
+}
+
+#inner-box {
+  padding: 2px;
+}
+
+#entry {
+  padding: 10px 12px;
+  margin: 6px 0px;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+#entry:selected {
+  background: linear-gradient(90deg, rgba(244,166,193,0.22), rgba(125,207,255,0.16));
+  border: 1px solid rgba(244,166,193,0.55);
+}
+
+#entry:selected #text {
+  color: #ffffff;
+}
+
+#text {
+  color: #d7dae0;
+}
+
+#img {
+  margin-right: 10px;
+}
+
+#prompt {
+  color: rgba(125, 207, 255, 0.95);
+}
+
+#input:focus {
+  border: 1px solid rgba(125, 207, 255, 0.95);
+  box-shadow: 0 0 0 3px rgba(125, 207, 255, 0.12);
+}

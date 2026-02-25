@@ -1,0 +1,541 @@
+/* vim:fileencoding=utf-8:foldmethod=marker:ft=css
+*/
+
+/* Define colors */
+/* {{{ */
+@define-color background1 rgba(32, 32, 48, 0.65);
+@define-color background2 rgba(21, 21, 32, 0.50);
+@define-color sepepator  rgba(49, 50, 68, 0.65);
+
+@define-color warning #f38ba8;
+@define-color caution #45475a;
+@define-color performance #f5c2e7;
+@define-color audio #cba6f7;
+@define-color misc #94e2d5;
+@define-color date #a6e3a1;
+@define-color work #b4befe;
+@define-color window #b4befe;
+@define-color resize #eba0ac;
+@define-color process #89b4fa;
+@define-color hookup #000000;
+
+/* Alias: file references @background in tooltip styles */
+@define-color background @background2;
+/* }}} */
+
+* {
+  font-family: "OpenDyslexic Nerd Font";
+  font-size: 11pt;
+}
+
+/* Reset all styles */
+/* {{{ */
+* {
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+button {
+  outline: none;
+  -gtk-outline-radius: 0px;
+  box-shadow: none;
+}
+/* }}} */
+
+/* Main bar keyframes */
+/* {{{ */
+@keyframes blink-urgent-workspace { to { color: @warning; } }
+@keyframes blink-critical-text    { to { color: @sepepator; } }
+@keyframes blink-modifier-text    { to { color: @sepepator; } }
+@keyframes blink-special-workspace{ to { color: @window; } }
+/* }}} */
+
+/* Main bar defaults */
+/* {{{ */
+#waybar.main {
+  background: @background2;
+  font-family: "JetBrainsMono Nerd Font propo";
+  font-size: 12pt;
+  font-weight: 600;
+  border-radius: 6pt;
+
+  /* helps translucency “seams” */
+  border: 1px solid alpha(@sepepator, 0.55);
+}
+
+#waybar.main > box,
+#waybar.main widget,
+#waybar.main label {
+  min-height: 28px;
+  padding-top: 0px;
+  padding-bottom: 0px;
+}
+
+/* GTK-safe centering */
+#waybar.main label {
+  padding-top: 1px;
+  padding-bottom: 1px;
+}
+/* }}} */
+
+/* Main bar modules spacing */
+/* {{{ */
+#cava,
+#waybar.main #custom-headsetbattery,
+#waybar.main #custom-nvidia,
+#waybar.main #custom-weather,
+#waybar.main #custom-battery,
+#waybar.main #keyboard-state,
+#waybar.main #network,
+#waybar.main #battery,
+#waybar.main #backlight,
+#waybar.main #clock,
+#waybar.main #cpu,
+#waybar.main #language,
+#waybar.main #memory.swap,
+#waybar.main #memory.ram,
+#waybar.main #submap,
+#waybar.main #pulseaudio,
+#waybar.main #temperature,
+#waybar.main #traym,
+#waybar.main #window,
+#waybar.main #disk,
+#custom-timer,
+#waybar.main #bluetooth {
+  padding-left: 8pt;
+  padding-right: 8pt;
+}
+
+#waybar.main #custom-nvidia {
+  margin-top: -4px;
+  margin-bottom: -4px;
+}
+/* }}} */
+
+/* Module colors */
+/* {{{ */
+#waybar.main #custom-nvidia,
+#waybar.main #cpu,
+#waybar.main #temperature,
+#waybar.main #memory.ram,
+#waybar.main #memory.swap,
+#waybar.main #disk,
+#waybar.main #bluetooth,
+#waybar.main #network.wifi,
+#waybar.main #network.info {
+  color: @performance;
+  background: @background1;
+}
+
+#cava { font-size: 12px; }
+
+#cava,
+#waybar.main #custom-headsetbattery,
+#waybar.main #pulseaudio {
+  color: @audio;
+  background: @background2;
+}
+
+#waybar.main #custom-battery,
+#waybar.main #language,
+#waybar.main #backlight,
+#waybar.main #battery {
+  color: @misc;
+  background: @background1;
+}
+
+#waybar.main #custom-weather,
+#waybar.main #clock,
+#custom-timer {
+  color: @date;
+  background: @background2;
+}
+
+#waybar.main #clock {
+  border-radius: 0pt 6pt 6pt 0pt;
+}
+
+/* Window title: revert to your original (no pill/border background) */
+#waybar.main #window {
+  color: @window;
+  box-shadow: none;
+  font-style: italic;
+  background: transparent;
+}
+
+/* Muted indicators: pastel pink */
+#waybar.main #pulseaudio.output.muted,
+#waybar.main #pulseaudio.input.muted {
+  color: @warning;
+}
+/* }}} */
+
+/* Bluetooth states */
+/* {{{ */
+#waybar.main #bluetooth.disabled { opacity: 0.55; }
+#waybar.main #bluetooth.connected { opacity: 1; }
+/* }}} */
+
+/* Workspaces */
+/* {{{ */
+#waybar.main #workspaces,
+#waybar.main #workspaces * {
+  border-radius: 0px;
+  -gtk-outline-radius: 0px;
+  outline: none;
+  box-shadow: none;
+}
+
+#waybar.main #workspaces button {
+  border-radius: 0px;
+  -gtk-outline-radius: 0px;
+  outline: none;
+  box-shadow: none;
+  background-clip: padding-box;
+  -gtk-icon-shadow: none;
+}
+
+#waybar.main #workspaces {
+  padding-left: 20px;
+  padding-right: 4px;
+  margin-top: -6px;
+  margin-bottom: -6px;
+
+  background-image: linear-gradient(
+    -243.435deg,
+    @background2 17px,
+    @sepepator 17px,
+    @sepepator 21px,
+    transparent 21px,
+    transparent calc(100% -22px),
+    @sepepator calc(100% -22px),
+    @sepepator calc(100% - 18px),
+    transparent calc(100% - 18px)
+  );
+}
+
+#waybar.main #workspaces button {
+  color: alpha(@window, 0.65);
+  background: transparent;
+  border: 1.5px solid transparent;
+  transition: all 0.25s ease;
+
+  padding-right: 16px;
+  padding-left: 16px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+
+  font-style: italic;
+  margin-left: -17px;
+
+  background-image: linear-gradient(
+    -63.435deg,
+    transparent 25%,
+    @background2 25%,
+    @background2 75%,
+    transparent 75%
+  );
+}
+
+/* occupied but not active: softer themed fill */
+#waybar.main #workspaces button.visible {
+  color: alpha(@window, 0.90);
+  background-image: linear-gradient(
+    -63.435deg,
+    transparent 25%,
+    alpha(@background1, 0.85) 25%,
+    alpha(@background1, 0.85) 75%,
+    transparent 75%
+  );
+}
+
+#waybar.main #workspaces button.active {
+  color: @window;
+  background-image: linear-gradient(
+    -63.435deg,
+    transparent 24%,
+    @sepepator 24%,
+    @sepepator 28%,
+    @background1 28%,
+    @background1 73%,
+    @sepepator 73%,
+    @sepepator 76%,
+    transparent 76%
+  );
+}
+
+#waybar.main #workspaces button:hover { color: @window; }
+
+#waybar.main #workspaces button.urgent,
+#waybar.main #workspaces button.special.urgent {
+  transition: all 0s ease;
+  background-image: linear-gradient(
+    -63.435deg,
+    transparent 25%,
+    @background2 25%,
+    @background2 75%,
+    transparent 75%
+  );
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-name: blink-urgent-workspace;
+  animation-duration: 1s;
+  animation-timing-function: steps(15);
+}
+
+#waybar.main #workspaces button.special.active {
+  transition: all 0s ease;
+  border: 1.5px solid transparent;
+  color: @sepepator;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-name: blink-special-workspace;
+  animation-duration: 1s;
+  animation-timing-function: steps(15);
+}
+/* }}} */
+
+/* Spacers (slash seams) */
+/* {{{ */
+#waybar.main #custom-spacer1,
+#waybar.main #custom-spacer2,
+#waybar.main #custom-spacer3,
+#waybar.main #custom-spacer4,
+#waybar.main #custom-spacer5,
+#waybar.main #custom-spacer6 {
+  font-size: 16pt;
+  font-weight: bold;
+  color: transparent;
+
+  padding-left: 4px;
+  padding-right: 4px;
+
+  margin-top: -5px;
+  margin-bottom: -5px;
+
+  background-clip: padding-box;
+  -gtk-icon-transform: translateY(0.5px);
+}
+
+#waybar.main #custom-spacer1 {
+  background-image: linear-gradient(
+    63.435deg,
+    transparent 47.5%,
+    @sepepator 47.6%,
+    @sepepator 52.4%,
+    @background1 52.5%
+  );
+}
+
+#waybar.main #custom-spacer2 {
+  background-image: linear-gradient(
+    63.435deg,
+    @background1 47.5%,
+    @sepepator 47.6%,
+    @sepepator 52.4%,
+    @background2 52.5%
+  );
+}
+
+#waybar.main #custom-spacer3 {
+  background-image: linear-gradient(
+    63.435deg,
+    @background2 47.5%,
+    @sepepator 47.6%,
+    @sepepator 52.4%,
+    @background1 52.5%
+  );
+}
+
+#waybar.main #custom-spacer4 {
+  background-image: linear-gradient(
+    63.435deg,
+    @background1 47.5%,
+    @sepepator 47.6%,
+    @sepepator 52.4%,
+    @background2 52.5%
+  );
+}
+
+#waybar.main #custom-spacer5,
+#waybar.main #custom-spacer6 {
+  background-image: linear-gradient(
+    -63.435deg,
+    transparent 47.5%,
+    @sepepator 47.6%,
+    @sepepator 52.4%,
+    transparent 52.5%
+  );
+}
+/* }}} */
+
+/* Tooltip */
+/* {{{ */
+tooltip {
+  background: @background;
+  border: 3px solid @caution;
+  border-radius: 8px;
+  font-weight: 500;
+  font-family: "JetBrains Mono Nerd Font";
+}
+
+#waybar.main #tray menu {
+  background: @background;
+  border: 3px solid @caution;
+  border-radius: 8px;
+}
+/* }}} */
+
+/* Indicator bar (unchanged) */
+/* {{{ */
+@keyframes blink-critical-battery { to { border-color: @warning; } }
+@keyframes blink-warning-battery  { to { border-color: @warning; } }
+@keyframes blink-discharging-battery { to { border-color: @warning; } }
+@keyframes blink-charging-battery { to { border-color: @misc; } }
+@keyframes blink-full-battery     { to { border-color: @misc; } }
+
+#waybar.indicator {
+  font-size: 10px;
+  color: rgba(0, 0, 0, 0);
+  background: rgba(0, 0, 0, 0);
+}
+
+#waybar.indicator #custom-batteryindicator {
+  border: 2.5px solid @sepepator;
+  background: transparent;
+  border-radius: 7px;
+  padding-left: 2502px;
+}
+
+#waybar.indicator #custom-batteryindicator.critical {
+  animation: blink-critical-battery 1s steps(15) infinite alternate;
+}
+#waybar.indicator #custom-batteryindicator.warning {
+  animation: blink-warning-battery 0.2s steps(15) 4 alternate;
+}
+#waybar.indicator #custom-batteryindicator.discharging {
+  animation: blink-discharging-battery 0.3s steps(15) 2 alternate;
+}
+#waybar.indicator #custom-batteryindicator.charging {
+  animation: blink-charging-battery 0.3s steps(15) 2 alternate;
+}
+#waybar.indicator #custom-batteryindicator.full {
+  animation: blink-full-battery 0.2s steps(15) 4 alternate;
+}
+/* }}} */
+
+/* === Overrides: workspace colors (active pink, visible blue) === */
+#waybar.main #workspaces button.visible {
+  color: alpha(@window, 0.95);
+  background-image: linear-gradient(
+    -63.435deg,
+    transparent 25%,
+    alpha(@process, 0.35) 25%,
+    alpha(@process, 0.35) 75%,
+    transparent 75%
+  );
+}
+
+#waybar.main #workspaces button.active {
+  color: @window;
+  background-image: linear-gradient(
+    -63.435deg,
+    transparent 24%,
+    @sepepator 24%,
+    @sepepator 28%,
+    alpha(@warning, 0.28) 28%,
+    alpha(@warning, 0.28) 73%,
+    @sepepator 73%,
+    @sepepator 76%,
+    transparent 76%
+  );
+}
+
+/* === Overrides v2: more vibrant (still faded) pink + blue workspace states === */
+@define-color tab_pink #f5a7c5;
+@define-color tab_blue #87b5ff;
+
+#waybar.main #workspaces button.visible {
+  color: alpha(@window, 0.98);
+  background-image: linear-gradient(
+    -63.435deg,
+    transparent 25%,
+    alpha(@tab_blue, 0.42) 25%,
+    alpha(@tab_blue, 0.42) 75%,
+    transparent 75%
+  );
+}
+
+#waybar.main #workspaces button.active {
+  color: @window;
+  background-image: linear-gradient(
+    -63.435deg,
+    transparent 24%,
+    @sepepator 24%,
+    @sepepator 28%,
+    alpha(@tab_pink, 0.45) 28%,
+    alpha(@tab_pink, 0.45) 73%,
+    @sepepator 73%,
+    @sepepator 76%,
+    transparent 76%
+  );
+}
+
+/* === Fix: ensure Wi-Fi module can receive clicks === */
+#waybar.main #network.wifi {
+  /* make sure it sits above neighboring separators/modules */
+  margin-left: 0px;
+  margin-right: 0px;
+}
+
+#waybar.main #network.wifi * {
+}
+
+/* === Overrides v3: clearer pink + blue (less red/gray) === */
+@define-color tab_pink2 #ff8fd6;   /* clearer pink */
+@define-color tab_blue2 #6aa8ff;   /* clearer blue */
+@define-color mute_pink2 #ff8fd6;  /* match tab pink */
+
+/* Visible (occupied): blue fill */
+#waybar.main #workspaces button.visible {
+  color: alpha(@window, 1.0);
+  background-image: linear-gradient(
+    -63.435deg,
+    transparent 25%,
+    alpha(@tab_blue2, 0.55) 25%,
+    alpha(@tab_blue2, 0.55) 75%,
+    transparent 75%
+  );
+}
+
+/* Active: pink fill */
+#waybar.main #workspaces button.active {
+  color: @window;
+  background-image: linear-gradient(
+    -63.435deg,
+    transparent 24%,
+    @sepepator 24%,
+    @sepepator 28%,
+    alpha(@tab_pink2, 0.58) 28%,
+    alpha(@tab_pink2, 0.58) 73%,
+    @sepepator 73%,
+    @sepepator 76%,
+    transparent 76%
+  );
+}
+
+/* Muted (mic + speaker): less red, more pink */
+#waybar.main #pulseaudio.output.muted,
+#waybar.main #pulseaudio.input.muted {
+  color: @mute_pink2;
+}
+
+/* === Indicator bar must never steal clicks === */
+#waybar.indicator,
+#waybar.indicator * {
+}

@@ -1,0 +1,6 @@
+configuration {
+  show-icons: true;
+  font: "JetBrainsMono Nerd Font 12";
+}
+
+@theme "~/.config/rofi/themes/sakura.rasi"

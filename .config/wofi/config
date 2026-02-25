@@ -1,0 +1,10 @@
+show=drun
+width=45%
+height=55%
+lines=12
+prompt=Search…
+allow_images=true
+image_size=24
+insensitive=true
+matching=fuzzy
+term=kitty
